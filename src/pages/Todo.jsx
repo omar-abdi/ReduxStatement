@@ -26,7 +26,7 @@ function Todo() {
         <button type='submit' className='bg-blue-700 rounded-lg p-2 shadow-md text-xl '>Add</button>
       </form>
 
-      <ul className='space-y-2'>
+      <ul className='space-y-3'>
         {Todo.map((todo) => (
          <div className='flex items-center justify-between p-2 border-b'>
              <li key={todo.id} className=' bg-white w-90 p-2 rounded-lg shadow-lg'>
