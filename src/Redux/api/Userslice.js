@@ -15,12 +15,12 @@ const counterSlice = createSlice({
         // decerement:(state)=>{state.value -=1},
         // Rest: (state) =>{state.value = 0}
         AddTodo: (state , action)=>{
-           const newTodo={
+           const newTodos={
             id : Date.now(),
              text:action.payload
 
            }
-           state.Todo.push(newTodo)
+           state.Todo.push(newTodos)
         },
        deleteTodo : (state , action)=>{
     state.Todo = state.Todo.filter((t)=> t.id !== action.payload)
