@@ -20,18 +20,21 @@ function Todo() {
   
 
   return (
-    <div>
-      <form onSubmit={handleSubmit}>
-        <input type="text" value={task} onChange={Change} />
-        <button type='submit'>Add</button>
+    <div className='  bg-blue-200 max-w-xl mx-auto  h-min-screen ' >
+      <form onSubmit={handleSubmit}  className=' w-full items-center   text-2xl ml-20'>
+        <input type="text" value={task} onChange={Change} className='bg-white p-2 rounded-lg shadow-lg mt-20 ' />
+        <button type='submit' className='bg-blue-700 rounded-lg p-2 shadow-md text-xl '>Add</button>
       </form>
 
-      <ul>
+      <ul className='space-y-2'>
         {Todo.map((todo) => (
-          <li key={todo.id}>
+         <div className='flex items-center justify-between p-2 border-b'>
+             <li key={todo.id} className=' bg-white w-90 p-2 rounded-lg shadow-lg'>
             {todo.text} 
-            <button onClick={() => dispatch(deleteTodo(todo.id))}>❌</button>
+         
           </li>
+             <button onClick={() => dispatch(deleteTodo(todo.id))} className='   bg-blue-700 rounded-lg p-2 shadow-md text-xl hover:scale-110 transition-transform'>❌</button>
+         </div>
         ))}
       </ul>
     </div>
