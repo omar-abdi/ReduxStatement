@@ -1,23 +1,32 @@
 import { createSlice } from "@reduxjs/toolkit";
+
 const initialState = {
-    value : 0
+    Todo:[],
 
 
 }
 const counterSlice = createSlice({
-    name : "counter",
-    initialState, 
+   name : "Todo",
+   initialState,
 
 
     reducers:{
-        inCreament:(state)=>{state.value +=1},
-        decerement:(state)=>{state.value -=1},
-        Rest: (state) =>{
-            state.value = 0
-        }
+        // inCreament:(state)=>{state.value +=1},
+        // decerement:(state)=>{state.value -=1},
+        // Rest: (state) =>{state.value = 0}
+        AddTodo: (state , action)=>{
+           const newTodo={
+             id : Date.now(),
+             text : action.payload
+           }
+           state.Todo.push(newTodo)
+        },
+       deleteTodo : (state , action)=>{
+    state.Todo = state.Todo.filter((t)=> t.id !== action.payload)
+}
     }
 
 });
 
-export const {inCreament , decerement , Rest} =counterSlice.actions
+export const {AddTodo , deleteTodo} =counterSlice.actions
 export default  counterSlice.reducer

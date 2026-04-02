@@ -1,7 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
-import counterReducer from "./api/Userslice"
+import ToDoList from "./api/Userslice"
 export const store = configureStore({
     reducer:{
-      counter :  counterReducer
+      todo:  ToDoList
     }
 })
