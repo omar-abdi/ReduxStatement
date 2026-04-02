@@ -16,8 +16,9 @@ const counterSlice = createSlice({
         // Rest: (state) =>{state.value = 0}
         AddTodo: (state , action)=>{
            const newTodo={
-           
+            id : Date.now(),
              text:action.payload
+
            }
            state.Todo.push(newTodo)
         },
